@@ -78,20 +78,34 @@ function sendMessage() {
     });
 }
 
+// Helper function to escape HTML special characters
+function escapeHTML(str) {
+    var p = document.createElement("p");
+    p.appendChild(document.createTextNode(str));
+    return p.innerHTML;
+}
+
 // Format response to maintain paragraphs and steps
 function formatResponse(response) {
-    response = response.replace(/\n/g, "<br>"); // Preserve newlines in paragraphs
+    // Escape HTML to prevent XSS, but do it carefully to preserve intentional HTML
+    let escapedResponse = response.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-    // Detect numbered steps and format them as a list
-    if (/^\d+\./m.test(response)) {
-        let steps = response.split("\n").map(line => {
-            return line.match(/^\d+\./) ? `<li>${line}</li>` : line;
-        }).join("");
-        return `<ul>${steps}</ul>`;
-    }
+    // Convert newlines to <br> for paragraphs
+    let withParagraphs = escapedResponse.replace(/\n/g, "<br>");
 
-    return response;
+    // Find and format ordered lists
+    let formattedResponse = withParagraphs.replace(/((?:<br>|^)\s*\d+\.\s+.*(?:\n|(<br>))*)/g, (match) => {
+        let listItems = match.trim().split(/<br>|\n/).filter(line => line.trim().length > 0);
+        if (listItems.length > 1) {
+            let listHTML = listItems.map(item => `<li>${item.replace(/^\s*\d+\.\s*/, '')}</li>`).join('');
+            return `<ol>${listHTML}</ol>`;
+        }
+        return match; // Return original match if it's not a list
+    });
+
+    return formattedResponse;
 }
+
 
 function exportChat() {
     fetch("/export")

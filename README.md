@@ -1,4 +1,3 @@
-
 # Ollama & Flask Chat Application Setup Guide
 
 This guide walks you through installing Ollama on Windows, Linux, or macOS, pulling specific large language models (LLMs), running the Ollama server, and launching a Python Flask chat application.
@@ -28,9 +27,9 @@ This guide walks you through installing Ollama on Windows, Linux, or macOS, pull
 1. **Install via Terminal**:
    - Open a terminal.
    - Run the following command:
-     
+     ```bash
      curl -fsSL https://ollama.com/install.sh | sh
-
+     ```
    - This script downloads and installs Ollama automatically.
 2. **Verify Installation**:
    - Run `ollama --version` to confirm it’s installed.
@@ -52,29 +51,27 @@ This guide walks you through installing Ollama on Windows, Linux, or macOS, pull
 
 ## Step 2: Pull LLM Models
 
-Ollama allows you to download models from its library. We’ll pull the following models:
+Ollama allows you to download models from its library. We’ll pull the following models, which are used in this application:
 - `huihui_ai/deepseek-r1-abliterated:latest`
 - `llama3`
-- `command-r7b:latest`
+- `gemma3:12b`
 
 1. **Open Terminal/Command Prompt**:
    - Ensure Ollama is installed (from Step 1).
 2. **Pull Models**:
    - Run these commands one by one:
-     
-     ollama pull huihui_ai/deepseek-r1-abliterated:latest:
-     ollama pull llama3:
-     ollama pull command-r7b:latest:
-     
+     ```bash
+     ollama pull huihui_ai/deepseek-r1-abliterated:latest
+     ollama pull llama3
+     ollama pull gemma3:12b
+     ```
    - Each command downloads the specified model. The first run may take time depending on your internet speed.
 3. **Verify Models**:
    - List installed models with:
-     
+     ```bash
      ollama list
-     
-   - You should see `huihui_ai/deepseek-r1-abliterated:latest`, `llama3:latest`, and `command-r7b:latest` in the output.
-
-**Note**: Model names are case-sensitive, and `:latest` is optional for `llama3` and `command-r7b` if you want the latest version (assumed here).
+     ```
+   - You should see the models you just pulled in the output.
 
 ---
 
@@ -84,16 +81,16 @@ Ollama must be running as a server to serve the Flask application’s API reques
 
 1. **Start the Ollama Server**:
    - In a terminal or Command Prompt, run:
-     
+     ```bash
      ollama serve
-     
+     ```
    - This starts the Ollama server at `http://127.0.0.1:11434` (default).
    - Keep this terminal window open while using the Flask app.
 2. **Test the Server** (Optional):
    - In a new terminal, run:
-     
+     ```bash
      ollama run llama3 "Hello, world!"
-     
+     ```
    - If it responds, the server is working.
 
 **Note**: On Windows, if `ollama serve` doesn’t work directly, ensure the Ollama service is running (check the system tray or Task Manager).
@@ -102,101 +99,63 @@ Ollama must be running as a server to serve the Flask application’s API reques
 
 ## Step 4: Run the Python Flask Application
 
-Here's the fully formatted version of **Step 4**, matching the **exact style and formatting** of your existing `README.md`:
-
-
----
-
-## Step 4: Run the Python Flask Application
-
-We’ll use the prebuilt Flask application from the following GitHub repository:  
-🔗 **https://github.com/parvghai/ollama-simple-ui**
-
-### Clone the Repository
-- Open a terminal or Command Prompt and run:
-
-  ```
-  git clone https://github.com/parvghai/ollama-simple-ui.git
-  cd ollama-simple-ui
-  ```
-
 ### Set Up Python Environment
 - Ensure Python is installed:
-
-  ```
+  ```bash
   python --version
   ```
 
 - (Optional but recommended) Create and activate a virtual environment:
 
   **Linux/macOS**:
-  ```
+  ```bash
   python -m venv venv
   source venv/bin/activate
   ```
 
   **Windows**:
-  ```
+  ```bash
   python -m venv venv
   venv\Scripts\activate
   ```
 
 ### Install Required Dependencies
 - Run the following command inside the project directory:
-
-  ```
+  ```bash
   pip install -r requirements.txt
   ```
 
 ### Run the Flask App
 - Start the Flask server:
-
-  ```
+  ```bash
   python app.py
   ```
-
 - The app starts in debug mode on `http://127.0.0.1:5000` by default.
 
 - You’ll see output like:
-
   ```
-  Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+  * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
   ```
 
 ### Access the Chat Interface
-- Open a web browser and go to:  
-  `http://127.0.0.1:5000/chat`
+- Open a web browser and go to:
+  `http://127.0.0.1:5000`
 
 - Use the interface to send messages, switch models (via the dropdown), and export chat history.
-
-**Note**: The necessary templates (`home.html` and `index.html`) are already included in the `templates` folder in the cloned repository.
 
 ---
 
 ## Troubleshooting
 - **Ollama Not Found**: Verify it’s installed and in your PATH (`echo $PATH` on Linux/macOS; `PATH` in Windows Command Prompt).
 - **Model Pull Fails**: Check your internet connection and Ollama server status (`ollama serve` running).
-- **Flask Errors**: Ensure all dependencies are installed and `app.py` matches the provided code.
+- **Flask Errors**: Ensure all dependencies are installed and `app.py` is not running with errors.
 - **Port Conflicts**: If `11434` or `5000` are in use, stop conflicting processes or modify the Flask app’s port (e.g., `app.run(debug=True, port=5001)`).
 
 ---
 
 ## Additional Notes
-- **Changing Models**: The Flask app uses `llama3` by default. Switch models via the `/set_model` endpoint (handled by the frontend dropdown).
-- **Hardware**: Larger models like `command-r7b` may require more RAM/GPU. Check [ollama.com/library](https://ollama.com/library) for requirements.
+- **Changing Models**: The Flask app uses `llama3` by default. Switch models via the dropdown in the chat interface.
+- **Hardware**: Larger models may require more RAM/GPU. Check [ollama.com/library](https://ollama.com/library) for requirements.
 - **Stopping the Server**: Press `Ctrl+C` in the terminal to stop `ollama serve` or the Flask app.
 
 Enjoy your local LLM-powered chat application!
-
-
----
-
-### Explanation of the `README.md`:
-1. **Structure**: Organized into clear steps for installation, model pulling, server setup, and Flask app execution.
-2. **Platform-Specific Instructions**: Covers Windows, Linux, and macOS for Ollama installation.
-3. **Model Pulling**: Specifies the exact commands for the requested models (`huihui_ai/deepseek-r1-abliterated:latest`, `llama3`, `command-r7b:latest`).
-4. **Ollama Server**: Explains how to run `ollama serve` and keep it active.
-5. **Flask Setup**: Guides through Python setup, dependency installation, and running your `app.py`, assuming it’s the code you provided.
-6. **Troubleshooting**: Addresses common issues to ensure smooth setup.
-
-This `README.md` should work seamlessly with your existing Flask code, JavaScript, and CSS, assuming the HTML templates (`home.html` and `index.html`) are correctly set up in a `templates` folder. Let me know if you need the HTML templates or further adjustments!
